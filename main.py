@@ -6,8 +6,20 @@ import streamlit as st
 import os
 from dotenv import load_dotenv
 
-# Load environment variables
+# Load environment variables (for local development)
 load_dotenv()
+
+# Helper function to get secrets (supports both local .env and Streamlit Cloud secrets)
+def get_secret(key: str, default: str = "") -> str:
+    """Get secret from Streamlit secrets (cloud) or environment variables (local)."""
+    # Try Streamlit secrets first (for Streamlit Cloud)
+    try:
+        if hasattr(st, 'secrets') and key in st.secrets:
+            return st.secrets[key]
+    except:
+        pass
+    # Fall back to environment variables (for local development)
+    return os.getenv(key, default)
 
 # Page configuration
 st.set_page_config(
@@ -59,10 +71,10 @@ if "initialized" not in st.session_state:
     st.session_state.documents = []
     st.session_state.scraped_content = []
     st.session_state.vector_db_type = "qdrant"
-    # Load from environment
-    st.session_state.openai_api_key = os.getenv("OPENAI_API_KEY", "")
-    st.session_state.qdrant_url = os.getenv("QDRANT_URL", "")
-    st.session_state.qdrant_api_key = os.getenv("QDRANT_API_KEY", "")
+    # Load from environment or Streamlit secrets
+    st.session_state.openai_api_key = get_secret("OPENAI_API_KEY", "")
+    st.session_state.qdrant_url = get_secret("QDRANT_URL", "")
+    st.session_state.qdrant_api_key = get_secret("QDRANT_API_KEY", "")
     # Collection management - will be loaded from Qdrant
     st.session_state.current_collection = None
 
