@@ -1,0 +1,33 @@
+# Environment variables (contains API keys - NEVER commit this!)
+.env
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+check_qdrant.py
+
+# Logs
+*.log
+
+# Crawlee storage (cache data)
+storage/
